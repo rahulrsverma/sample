@@ -1,25 +1,53 @@
-import logo from './logo.svg';
-import './App.css';
+// import React, {  } from "react";
+// import "./App.css";
+ 
+// import Home from "./components/Home";
+// import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+// import View from "./components/View";
+// import Edit from "./components/Edit";
+ 
+// function App() {
+//   return (
+//     <div className="App">
+//         <Router>
+//             <Routes>
+//               <Route exact path="/" element={<Home/>}/>
+//               <Route exact path="/view/:id" element={<View/>}/>
+//               <Route exact path="/edit/:id" element={<Edit/>}/> 
+//             </Routes>
+//         </Router>
+//     </div>
+//   );
+// }
+ 
+// export default App;
 
-function App() {
+import React, { useState, useEffect } from "react";
+import "./styles.css";
+
+export default function App() {
+  const [theme, setTheme] = useState(() => {
+    // Load saved theme from localStorage or default to light
+    return localStorage.getItem("theme") || "light";
+  });
+
+  useEffect(() => {
+    // Apply theme to the <html> element
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => (prev === "light" ? "dark" : "light"));
+  };
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <h1>React Dark & Light Theme</h1>
+      <p>This is a {theme} mode theme!</p>
+      <button onClick={toggleTheme}>
+        Switch to {theme === "light" ? "Dark" : "Light"} Mode
+      </button>
     </div>
   );
 }
-
-export default App;
